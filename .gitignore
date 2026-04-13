@@ -22,7 +22,11 @@ var/
 wheels/
 share/python-wheels/
 *.egg-info/
+<<<<<<< HEAD
 .installed.cfg``
+=======
+.installed.cfg
+>>>>>>> 013c154017293dc6d0257c9ed94edcadbfcb5baa
 *.egg
 MANIFEST
 
