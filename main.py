@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 from fastapi.requests import Request
 from fastapi.exceptions import HTTPException
 import logging
+import time
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -40,6 +41,17 @@ app.add_middleware(
     allow_headers=["*", "Authorization"],
 )
 
+
+@app.middleware("http")
+async def add_response_time(request: Request, call_next):
+    start_time = time.time()
+
+    response = await call_next(request)
+
+    process_time = (time.time() - start_time) * 1000  # ms
+    response.headers["X-Process-Time"] = str(round(process_time, 2)) + "ms"
+
+    return response
 
 @app.exception_handler(HTTPException)
 async def custom_http_exception_handler(request: Request, exc: HTTPException):
